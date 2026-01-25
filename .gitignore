@@ -1,0 +1,4 @@
+.venv/
+.env
+.Ds_Store
+__pycache__/
