@@ -1,10 +1,28 @@
 import streamlit as st
-import random
+import requests
 
+API_URL = "http://localhost:8000/diamonds/estimate-price"
 # Function to calculate diamond price
 def calculate_diamond_price():
-    """Returns a random float value between 100 and 10000"""
-    return random.uniform(100, 10000)
+    """
+    Calls the API to get diamond price estimate
+    Returns the estimated price or None if there's an error
+    """
+    try:
+        response = requests.post(API_URL, json=diamond_data)
+        response.raise_for_status()  # Raise exception for bad status codes
+        result = response.json()
+        return result.get('estimated_price')
+    except requests.exceptions.ConnectionError:
+        st.error("Unable to connect to the API. Please make sure the API server is running on http://localhost:8000")
+        return None
+    except requests.exceptions.RequestException as e:
+        st.error(f"Error calling API: {str(e)}")
+        return None
+    except Exception as e:
+        st.error(f"Unexpected error: {str(e)}")
+        return None
+
 
 # Title of the app
 st.title('Diamond Information Collector')
@@ -44,9 +62,6 @@ if submit_button:
             'width': width,
             'depth_mm': depth_mm
         }
-        # API Call can be integrated here
-        st.write(diamond_data)  # Placeholder for actual API submission
-        
         # Calculate and display estimated price
         estimated_price = calculate_diamond_price()
         st.write(f"**Estimated Price:** ${estimated_price:.2f}")

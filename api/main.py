@@ -65,7 +65,7 @@ def prepare_features(diamond: DiamondData):
 def read_root():
     return {"message": "Diamond Price Prediction API", "version": "1.0", "model_loaded": model is not None}
 
-@app.post("/estimate", response_model=PriceEstimate)
+@app.post("/diamonds/estimate-price", response_model=PriceEstimate)
 def estimate_diamond_price(diamond: DiamondData):
     """
     Estimate the price of a diamond based on its characteristics using a trained Random Forest model.
