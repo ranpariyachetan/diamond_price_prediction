@@ -13,7 +13,7 @@ st.title('Diamond Information Collector')
 with st.form(key='diamond_form'):
     # Input fields
     weight = st.number_input('Weight (in Carat)', min_value=0.0, step=0.01, format="%.2f")
-    cut_quality = st.selectbox('Cut Quality', options=['Poor', 'Fair', 'Good', 'Very Good', 'Excellent'])
+    cut_quality = st.selectbox('Cut Quality', options=['Fair', 'Good', 'Very Good', 'Excellent'])
     color = st.selectbox('Color', options=['D', 'E', 'F', 'G', 'H', 'I', 'J'])
     clarity = st.selectbox('Clarity', options=['FL', 'IF', 'VVS1', 'VVS2', 'VS1', 'VS2', 'SI1', 'SI2', 'I1'])
     length = st.number_input('Length (mm)', min_value=0.0, step=0.01, format="%.2f")
